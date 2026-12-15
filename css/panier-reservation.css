@@ -1,0 +1,1992 @@
+
+/* ==========================================================================
+   PANIER-RESERVATION.CSS
+   DESIGN DU PANIER ET DU FORMULAIRE DE RÉSERVATION
+
+   ORGANISATION DU FICHIER
+   ----------------------
+   01. Bouton flottant du panier
+   02. Icône du panier
+   03. Nombre d'articles
+   04. Fenêtre principale du panier
+   05. Voile sombre du panier
+   06. Contenu de la fenêtre
+   07. En-tête du panier
+   08. Liste des chambres
+   09. Commandes des chambres
+   10. Panier vide
+   11. Résumé des prix du panier
+   12. Actions du panier
+   13. Verrouillage du défilement
+   14. Adaptation mobile du panier
+   15. Confirmation de vidage du panier
+   16. Fenêtre du formulaire de réservation
+   17. Chambres sélectionnées dans le formulaire
+   18. Résumé du séjour
+   19. Champs du formulaire
+   20. Bouton d'envoi de réservation
+   21. Adaptation mobile du formulaire
+   ========================================================================== */
+
+
+/* ==========================================================================
+   01. BOUTON FLOTTANT DU PANIER
+   ========================================================================== */
+
+/*
+   Le bouton reste visible pendant le défilement de la page.
+
+   position: fixed permet de le maintenir à une position
+   constante par rapport à l'écran.
+*/
+
+.bouton-ouvrir-panier {
+
+    position: fixed;
+
+    top: 20px;
+    right: 20px;
+
+    z-index: 950;
+
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: 1px solid var(--couleur-secondaire, #D6B779);
+    border-radius: 50%;
+
+    background: #ffffff;
+    color: var(--couleur-principale, #216b4e);
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease;
+}
+
+
+.bouton-ouvrir-panier:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.16);
+
+}
+
+
+/* ==========================================================================
+   02. ICÔNE DU PANIER
+   ========================================================================== */
+
+.icone-panier {
+
+    display: block;
+
+    width: 25px;
+    height: 25px;
+
+}
+
+
+/* ==========================================================================
+   03. INDICATEUR DU NOMBRE D'ARTICLES
+   ========================================================================== */
+
+.nombre-articles-panier {
+
+    position: absolute;
+
+    top: -5px;
+    right: -5px;
+
+    min-width: 19px;
+    height: 19px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 4px;
+
+    border-radius: 50%;
+
+    background: var(--couleur-secondaire, #D6B779);
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: 700;
+
+}
+
+
+/* ==========================================================================
+   04. FENÊTRE PRINCIPALE DU PANIER
+   ========================================================================== */
+
+/*
+   La fenêtre recouvre toute la page.
+
+   Elle contient :
+   - le voile sombre ;
+   - le panneau du panier.
+
+   Le sélecteur [hidden] garantit que la fenêtre
+   ne s'affiche pas lorsque JavaScript la masque.
+*/
+
+.fenetre-panier[hidden] {
+
+    display: none !important;
+
+}
+
+
+.fenetre-panier {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 10000;
+
+    display: flex;
+    justify-content: flex-end;
+
+}
+
+
+/* ==========================================================================
+   05. VOILE SOMBRE DU PANIER
+   ========================================================================== */
+
+.voile-panier {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.55);
+
+    animation: apparition-voile-panier 0.3s ease;
+
+}
+
+
+@keyframes apparition-voile-panier {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* ==========================================================================
+   06. CONTENU DE LA FENÊTRE DU PANIER
+   ========================================================================== */
+
+.contenu-fenetre-panier {
+
+    position: relative;
+
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 480px;
+
+    height: 100%;
+
+    background: #ffffff;
+
+    box-shadow: -8px 0 35px rgba(0, 0, 0, 0.12);
+
+    animation: apparition-contenu-panier 0.35s ease;
+
+}
+
+
+@keyframes apparition-contenu-panier {
+
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+
+}
+
+
+/* ==========================================================================
+   07. EN-TÊTE DU PANIER
+   ========================================================================== */
+
+.entete-panier {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 27px 25px;
+
+    border-bottom: 1px solid #eeeeee;
+
+}
+
+
+.entete-panier h2 {
+
+    margin: 0;
+
+    color: #222222;
+
+    font-size: 23px;
+    font-weight: 650;
+
+}
+
+
+.entete-panier p {
+
+    margin: 7px 0 0;
+
+    color: #777777;
+
+    font-size: 13px;
+
+}
+
+
+.bouton-fermer-panier {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #f3f3f3;
+    color: #333333;
+
+    font-size: 27px;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+
+}
+
+
+.bouton-fermer-panier:hover {
+
+    background: #e5e5e5;
+
+}
+
+
+/* ==========================================================================
+   08. LISTE DES CHAMBRES DU PANIER
+   ========================================================================== */
+
+
+/* ==========================================================================
+   LISTE DES CHAMBRES AVEC INDICATEURS DE DÉFILEMENT
+   ========================================================================== */
+
+.liste-chambres-panier {
+
+    flex: 1;
+
+    min-height: 0;
+
+    padding: 20px 25px;
+
+    overflow-y: auto;
+
+    /*
+       Les deux dégradés blancs masquent progressivement
+       les ombres lorsque le visiteur atteint les extrémités.
+
+       Les deux dégradés radiaux créent les ombres.
+       Elles indiquent que la liste continue à défiler.
+    */
+
+    background-color: #ffffff;
+
+    background-image:
+
+        linear-gradient(
+            #ffffff 30%,
+            rgba(255, 255, 255, 0)
+        ),
+
+        linear-gradient(
+            rgba(255, 255, 255, 0),
+            #ffffff 70%
+        ),
+
+        radial-gradient(
+            farthest-side at 50% 0,
+            rgba(0, 0, 0, 0.16),
+            transparent
+        ),
+
+        radial-gradient(
+            farthest-side at 50% 100%,
+            rgba(0, 0, 0, 0.16),
+            transparent
+        );
+
+    background-repeat: no-repeat;
+
+    background-size:
+        100% 40px,
+        100% 40px,
+        100% 14px,
+        100% 14px;
+
+    background-attachment:
+        local,
+        local,
+        scroll,
+        scroll;
+
+    background-position:
+        top,
+        bottom,
+        top,
+        bottom;
+
+}
+
+.carte-chambre-panier {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+
+    padding: 20px 0;
+
+    border-bottom: 1px solid #eeeeee;
+
+}
+
+
+.informations-chambre-panier {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+
+}
+
+
+.categorie-chambre-panier {
+
+    margin: 0;
+
+    color: var(--couleur-principale, #216b4e);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+}
+
+
+.informations-chambre-panier h3 {
+
+    margin: 0;
+
+    color: #222222;
+
+    font-size: 17px;
+    font-weight: 600;
+
+}
+
+
+.prix-unitaire-panier {
+
+    margin: 0;
+
+    color: #777777;
+
+    font-size: 13px;
+
+}
+
+
+/* ==========================================================================
+   09. COMMANDES DES CHAMBRES
+   ========================================================================== */
+
+.commandes-chambre-panier {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+}
+
+
+.controle-quantite-panier {
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+}
+
+
+.controle-quantite-panier button {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    border: 1px solid #dddddd;
+    border-radius: 50%;
+
+    background: #ffffff;
+    color: #333333;
+
+    font-size: 19px;
+
+    cursor: pointer;
+
+}
+
+
+.controle-quantite-panier button:hover {
+
+    border-color: var(--couleur-principale, #216b4e);
+
+    color: var(--couleur-principale, #216b4e);
+
+}
+
+
+.controle-quantite-panier span {
+
+    min-width: 18px;
+
+    color: #222222;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    text-align: center;
+
+}
+
+
+.sous-total-panier {
+
+    color: #222222;
+
+    font-size: 15px;
+    font-weight: 700;
+
+}
+
+
+.bouton-supprimer-chambre {
+
+    padding: 5px 0;
+
+    border: none;
+
+    background: transparent;
+    color: #b34b4b;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+}
+
+
+.bouton-supprimer-chambre:hover {
+
+    text-decoration: underline;
+
+}
+
+
+/* ==========================================================================
+   10. AFFICHAGE DU PANIER VIDE
+   ========================================================================== */
+
+.panier-vide {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 280px;
+
+    text-align: center;
+
+}
+
+
+.panier-vide span {
+
+    margin-bottom: 18px;
+
+    font-size: 45px;
+
+}
+
+
+.panier-vide h3 {
+
+    margin: 0 0 10px;
+
+    color: #222222;
+
+    font-size: 19px;
+
+}
+
+
+.panier-vide p {
+
+    max-width: 270px;
+
+    margin: 0;
+
+    color: #777777;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+}
+
+
+/* ==========================================================================
+   11. RÉSUMÉ DES PRIX DU PANIER
+   ========================================================================== */
+
+.resume-panier[hidden] {
+
+    display: none !important;
+
+}
+
+
+.resume-panier {
+
+    padding: 20px 25px;
+
+    border-top: 1px solid #eeeeee;
+
+    background: #fafafa;
+
+}
+
+
+.ligne-resume-panier {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 14px;
+
+    color: #666666;
+
+    font-size: 14px;
+
+}
+
+
+.ligne-resume-panier:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+.ligne-resume-panier strong {
+
+    color: #222222;
+
+    font-size: 15px;
+    font-weight: 700;
+
+}
+
+
+/* ==========================================================================
+   12. ACTIONS DU PANIER
+   ========================================================================== */
+
+.actions-panier {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 18px 25px;
+
+    border-top: 1px solid #eeeeee;
+
+    background: #ffffff;
+
+}
+
+
+.bouton-proceder-reservation {
+
+    padding: 13px 20px;
+
+    border: none;
+
+    background: var(--couleur-principale, #216b4e);
+    color: #ffffff;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.3s ease;
+
+}
+
+
+.bouton-proceder-reservation:hover {
+
+    filter: brightness(1.1);
+
+}
+
+
+.bouton-proceder-reservation:focus-visible {
+
+    outline: 2px solid var(--couleur-secondaire, #d6b779);
+
+    outline-offset: 3px;
+
+}
+
+
+.bouton-vider-panier {
+
+    padding: 11px 17px;
+
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+
+    background: #ffffff;
+    color: #a04444;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+
+}
+
+
+.bouton-vider-panier:hover {
+
+    background: #fff3f3;
+
+}
+
+
+/* ==========================================================================
+   13. VERROUILLAGE DU DÉFILEMENT DE LA PAGE
+   ========================================================================== */
+
+body.panier-ouvert {
+
+    overflow: hidden;
+
+}
+
+
+/* ==========================================================================
+   14. ADAPTATION MOBILE DU PANIER
+   ========================================================================== */
+
+@media (max-width: 600px) {
+
+    .bouton-ouvrir-panier {
+
+        top: 90px;
+        right: 15px;
+        left: auto;
+
+        width: 46px;
+        height: 46px;
+
+    }
+
+
+    .icone-panier {
+
+        width: 22px;
+        height: 22px;
+
+    }
+
+
+    .fenetre-panier {
+
+        align-items: flex-end;
+
+    }
+
+
+    .contenu-fenetre-panier {
+
+        width: 100%;
+
+        max-width: none;
+
+        height: 92%;
+
+        border-radius: 18px 18px 0 0;
+
+        animation: apparition-panier-mobile 0.3s ease;
+
+    }
+
+
+    @keyframes apparition-panier-mobile {
+
+        from {
+            transform: translateY(100%);
+        }
+
+        to {
+            transform: translateY(0);
+        }
+
+    }
+
+
+    .entete-panier {
+
+        padding: 20px;
+
+    }
+
+
+    .entete-panier h2 {
+
+        font-size: 20px;
+
+    }
+
+
+    .liste-chambres-panier {
+
+        padding: 15px 20px;
+
+    }
+
+
+    .resume-panier {
+
+        padding: 17px 20px;
+
+    }
+
+
+    .actions-panier {
+
+        padding: 15px 20px;
+
+    }
+
+}
+
+
+/* ==========================================================================
+   15. FENÊTRE DE CONFIRMATION DE VIDAGE DU PANIER
+   ========================================================================== */
+
+.confirmation-vider-panier {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 11000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+}
+
+
+.confirmation-vider-panier[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* Voile de fond de la confirmation. */
+
+.voile-confirmation-panier {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: rgba(10, 15, 12, 0.78);
+
+    backdrop-filter: blur(4px);
+
+}
+
+
+/* Boîte contenant la question de confirmation. */
+
+.contenu-confirmation-panier {
+
+    position: relative;
+
+    z-index: 1;
+
+    width: 100%;
+    max-width: 440px;
+
+    padding: 38px 32px;
+
+    background: #FFFFFF;
+
+    border-top: 3px solid var(--couleur-secondaire, #D6B779);
+
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.3);
+
+    text-align: center;
+
+    animation: apparition-confirmation 0.3s ease;
+
+}
+
+
+@keyframes apparition-confirmation {
+
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+.contenu-confirmation-panier h2 {
+
+    margin: 0 0 16px;
+
+    color: var(--couleur-principale, #216b4e);
+
+    font-family: Georgia, serif;
+
+    font-size: 25px;
+    font-weight: 400;
+
+    letter-spacing: 0.5px;
+
+}
+
+
+.contenu-confirmation-panier p {
+
+    margin: 0 0 28px;
+
+    color: #686868;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+}
+
+
+.actions-confirmation-panier {
+
+    display: flex;
+    justify-content: center;
+
+    gap: 12px;
+
+}
+
+
+.actions-confirmation-panier button {
+
+    flex: 1;
+
+    min-height: 48px;
+
+    padding: 12px 16px;
+
+    border: 1px solid var(--couleur-principale, #216b4e);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+
+}
+
+
+/* Bouton d'annulation. */
+
+.bouton-annuler-vider {
+
+    background: #FFFFFF;
+
+    color: var(--couleur-principale, #216b4e);
+
+}
+
+
+.bouton-annuler-vider:hover {
+
+    background: #F2F4F2;
+
+}
+
+
+/* Bouton de confirmation. */
+
+.bouton-confirmer-vider {
+
+    background: var(--couleur-principale, #216b4e);
+
+    color: #FFFFFF;
+
+    border-color: var(--couleur-secondaire, #D6B779) !important;
+
+}
+
+
+.bouton-confirmer-vider:hover {
+
+    background: var(--couleur-secondaire, #D6B779);
+
+    color: #17221B;
+
+}
+
+
+/* Accessibilité des boutons. */
+
+.actions-confirmation-panier button:focus-visible {
+
+    outline: 2px solid var(--couleur-secondaire, #D6B779);
+
+    outline-offset: 4px;
+
+}
+
+
+/* Adaptation de la confirmation sur téléphone. */
+
+@media (max-width: 480px) {
+
+    .contenu-confirmation-panier {
+
+        padding: 32px 22px;
+
+    }
+
+
+    .contenu-confirmation-panier h2 {
+
+        font-size: 22px;
+
+    }
+
+
+    .actions-confirmation-panier {
+
+        flex-direction: column;
+
+    }
+
+
+    .actions-confirmation-panier button {
+
+        width: 100%;
+
+        min-height: 50px;
+
+    }
+
+}
+
+
+/* ==========================================================================
+   16. FENÊTRE DU FORMULAIRE DE RÉSERVATION
+   ========================================================================== */
+
+/*
+   Cette fenêtre s'affiche lorsque le visiteur clique
+   sur le bouton « Procéder à la réservation ».
+
+   Elle est indépendante de la fenêtre du panier.
+
+   Son z-index est supérieur à celui du panier afin
+   de pouvoir apparaître au-dessus de celui-ci.
+*/
+
+
+/* Masquer entièrement la fenêtre lorsque JavaScript
+   lui applique l'attribut hidden. */
+
+.fenetre-formulaire-reservation[hidden] {
+
+    display: none !important;
+
+}
+
+
+.fenetre-formulaire-reservation {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 12000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 24px;
+
+    overflow-y: auto;
+
+}
+
+
+/* Voile sombre derrière le formulaire. */
+
+.voile-formulaire-reservation {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.68);
+
+    backdrop-filter: blur(4px);
+
+    animation: apparition-voile-reservation 0.3s ease;
+
+}
+
+
+@keyframes apparition-voile-reservation {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* ==========================================================================
+   17. CONTENU PRINCIPAL DU FORMULAIRE
+   ========================================================================== */
+
+/*
+   Le contenu est placé au-dessus du voile sombre.
+
+   max-width limite sa largeur sur ordinateur.
+
+   max-height évite qu'il dépasse la hauteur de l'écran.
+
+   overflow-y: auto permet de faire défiler le formulaire
+   lorsque son contenu est plus grand que l'écran.
+*/
+
+.contenu-formulaire-reservation {
+
+    position: relative;
+
+    z-index: 1;
+
+    width: 100%;
+    max-width: 750px;
+
+    max-height: 92vh;
+
+    overflow-y: auto;
+
+    padding: 40px;
+
+    box-sizing: border-box;
+
+    background: var(--couleur-fond, #ffffff);
+
+    color: var(--couleur-texte, #222222);
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+
+    animation: apparition-contenu-reservation 0.35s ease;
+
+}
+
+
+@keyframes apparition-contenu-reservation {
+
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* Bouton de fermeture situé en haut à droite. */
+
+.fermer-formulaire-reservation {
+
+    position: absolute;
+
+    top: 15px;
+    right: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    border: none;
+
+    background: transparent;
+
+    color: inherit;
+
+    font-size: 30px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+
+.fermer-formulaire-reservation:hover {
+
+    color: var(--couleur-principale, #216b4e);
+
+    transform: rotate(90deg);
+
+}
+
+
+/* Petit texte décoratif au-dessus du titre. */
+
+.surtitre-formulaire-reservation {
+
+    margin: 0;
+
+    color: var(--couleur-secondaire, #D6B779);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+}
+
+
+/* Titre principal de la réservation. */
+
+.contenu-formulaire-reservation h2 {
+
+    margin: 10px 0 25px;
+
+    color: var(--couleur-principale, #216b4e);
+
+    font-family: Georgia, serif;
+
+    font-size: 29px;
+
+    font-weight: 400;
+
+}
+
+
+/* ==========================================================================
+   18. CHAMBRES SÉLECTIONNÉES DANS LE FORMULAIRE
+   ========================================================================== */
+
+/*
+   Cette zone affiche les chambres récupérées depuis le panier.
+
+   Le JavaScript insère les informations dans l'élément
+   portant l'identifiant #chambres-formulaire-reservation.
+
+   Les règles ci-dessous ciblent cet élément et ses enfants
+   sans dépendre d'un nom de classe particulier.
+*/
+
+
+#chambres-formulaire-reservation {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin-bottom: 25px;
+
+}
+
+
+/* Chaque bloc enfant représente une chambre sélectionnée. */
+
+#chambres-formulaire-reservation > * {
+
+    padding: 16px 18px;
+
+    border: 1px solid #e8e8e8;
+
+    background: #ffffff;
+
+}
+
+
+/* Titres présents dans les cartes de chambres. */
+
+#chambres-formulaire-reservation h3,
+#chambres-formulaire-reservation h4 {
+
+    margin: 0 0 8px;
+
+    color: var(--couleur-principale, #216b4e);
+
+    font-size: 16px;
+
+}
+
+
+/* Paragraphes d'informations sur les chambres. */
+
+#chambres-formulaire-reservation p {
+
+    margin: 5px 0;
+
+    color: #666666;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+}
+
+
+/* Informations importantes affichées en gras. */
+
+#chambres-formulaire-reservation strong {
+
+    color: #222222;
+
+    font-weight: 700;
+
+}
+
+
+/* ==========================================================================
+   19. RÉSUMÉ DU SÉJOUR
+   ========================================================================== */
+
+/*
+   Cette zone affiche les informations financières calculées
+   par JavaScript : nombre de nuits, quantité de chambres
+   et montant total estimé.
+*/
+
+
+#resume-formulaire-reservation {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin: 20px 0 28px;
+
+    padding: 20px;
+
+    border-left: 3px solid var(--couleur-secondaire, #D6B779);
+
+    background: #f7f7f3;
+
+}
+
+
+/* Chaque ligne du résumé. */
+
+#resume-formulaire-reservation > * {
+
+    margin: 0;
+
+    color: #555555;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+}
+
+
+/* Montants et informations importantes. */
+
+#resume-formulaire-reservation strong {
+
+    color: var(--couleur-principale, #216b4e);
+
+    font-weight: 700;
+
+}
+
+
+/* ==========================================================================
+   20. CHAMPS DU FORMULAIRE CLIENT
+   ========================================================================== */
+
+/*
+   Le formulaire utilise une disposition verticale.
+
+   Chaque champ dispose d'un espace suffisant pour faciliter
+   la saisie sur téléphone.
+*/
+
+
+#formulaire-reservation-client {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+
+/* Titres des différentes parties du formulaire. */
+
+#formulaire-reservation-client h3 {
+
+    margin-top: 25px;
+
+    margin-bottom: 8px;
+
+    color: var(--couleur-principale, #216b4e);
+
+    font-family: Georgia, serif;
+
+    font-size: 21px;
+
+    font-weight: 400;
+
+}
+
+
+/* Libellés des champs : nom, téléphone, dates, etc. */
+
+#formulaire-reservation-client label {
+
+    display: block;
+
+    margin-top: 5px;
+
+    color: #444444;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+
+/* Apparence commune des champs de saisie. */
+
+#formulaire-reservation-client input {
+
+    display: block;
+
+    width: 100%;
+
+    min-height: 47px;
+
+    padding: 13px 14px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #dddddd;
+
+    border-radius: 2px;
+
+    background: #ffffff;
+
+    color: #222222;
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+}
+
+
+/* Couleur du texte indicatif dans les champs. */
+
+#formulaire-reservation-client input::placeholder {
+
+    color: #aaaaaa;
+
+}
+
+
+/* Mise en évidence du champ actif. */
+
+#formulaire-reservation-client input:focus {
+
+    outline: none;
+
+    border-color: var(--couleur-principale, #216b4e);
+
+    box-shadow: 0 0 0 3px rgba(33, 107, 78, 0.10);
+
+}
+
+
+/* Espacement entre les groupes de champs. */
+
+#formulaire-reservation-client input + label {
+
+    margin-top: 10px;
+
+}
+
+
+/* ==========================================================================
+   21. BOUTON D'ENVOI DE LA RÉSERVATION
+   ========================================================================== */
+
+/*
+   Ce bouton déclenche la validation du formulaire
+   puis prépare le message destiné à WhatsApp.
+*/
+
+#formulaire-reservation-client button[type="submit"] {
+
+    display: block;
+
+    width: 100%;
+
+    min-height: 52px;
+
+    margin-top: 20px;
+
+    padding: 15px 20px;
+
+    border: none;
+
+    background: var(--couleur-principale, #216b4e);
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        transform 0.25s ease;
+
+}
+
+
+#formulaire-reservation-client button[type="submit"]:hover {
+
+    filter: brightness(1.1);
+
+    transform: translateY(-1px);
+
+}
+
+
+#formulaire-reservation-client button[type="submit"]:focus-visible {
+
+    outline: 2px solid var(--couleur-secondaire, #D6B779);
+
+    outline-offset: 4px;
+
+}
+
+
+/* ==========================================================================
+   22. ADAPTATION MOBILE DU FORMULAIRE DE RÉSERVATION
+   ========================================================================== */
+
+/*
+   Sur téléphone, le formulaire occupe toute la surface
+   disponible en hauteur et en largeur.
+
+   Cela évite d'avoir une petite fenêtre difficile à utiliser
+   avec le clavier virtuel du téléphone.
+*/
+
+
+@media (max-width: 600px) {
+
+
+    /* La fenêtre ne possède plus de marge extérieure. */
+
+    .fenetre-formulaire-reservation {
+
+        padding: 0;
+
+        align-items: stretch;
+
+    }
+
+
+    /* Le contenu prend toute la largeur et toute la hauteur. */
+
+    .contenu-formulaire-reservation {
+
+        width: 100%;
+
+        max-width: none;
+
+        max-height: 100vh;
+
+        min-height: 100vh;
+
+        padding: 60px 20px 30px;
+
+        box-sizing: border-box;
+
+    }
+
+
+    /* Le bouton de fermeture reste accessible. */
+
+    .fermer-formulaire-reservation {
+
+        top: 12px;
+
+        right: 16px;
+
+    }
+
+
+    /* Réduction du titre pour les petits écrans. */
+
+    .contenu-formulaire-reservation h2 {
+
+        font-size: 25px;
+
+    }
+
+
+    /* Réduction des espacements autour des chambres. */
+
+    #chambres-formulaire-reservation > * {
+
+        padding: 14px;
+
+    }
+
+
+    /* Le résumé conserve une présentation compacte. */
+
+    #resume-formulaire-reservation {
+
+        padding: 16px;
+
+    }
+
+
+    /* Les champs restent suffisamment hauts pour le tactile. */
+
+    #formulaire-reservation-client input {
+
+        min-height: 49px;
+
+        font-size: 16px;
+
+    }
+
+
+    /* Le bouton d'envoi est facile à toucher. */
+
+    #formulaire-reservation-client button[type="submit"] {
+
+        min-height: 54px;
+
+    }
+
+}
+
+/* ==========================================================================
+   23. DESIGN DES CHAMBRES DANS LE FORMULAIRE DE RÉSERVATION
+   ========================================================================== */
+
+/*
+   Chaque chambre sélectionnée possède sa propre carte.
+
+   La carte contient :
+   - les informations de la chambre ;
+   - les boutons de quantité ;
+   - le bouton de suppression.
+*/
+
+.chambre-formulaire-reservation {
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 20px;
+
+    border: 1px solid #e8e8e8;
+
+    background: #ffffff;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+
+}
+
+
+/* Mise en évidence discrète de la carte au survol. */
+
+.chambre-formulaire-reservation:hover {
+
+    border-color: var(--couleur-secondaire, #D6B779);
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+
+}
+
+
+/* Informations de la chambre. */
+
+.chambre-formulaire-reservation > div:first-child {
+
+    flex: 1 1 100%;
+
+}
+
+
+/* Nom de la chambre. */
+
+.chambre-formulaire-reservation h4 {
+
+    margin: 0 0 8px;
+
+    color: var(--couleur-principale, #216b4e);
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+}
+
+
+/* ==========================================================================
+   24. BOUTONS DE MODIFICATION DE QUANTITÉ
+   ========================================================================== */
+
+/*
+   Le groupe contient :
+   - le bouton diminuer ;
+   - la quantité actuelle ;
+   - le bouton augmenter.
+*/
+
+.quantite-chambre-reservation {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+/* Boutons plus et moins. */
+
+.quantite-chambre-reservation button {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+
+    border: 1px solid #dddddd;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    color: var(--couleur-principale, #216b4e);
+
+    font-size: 20px;
+
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+
+/* Survol des boutons de quantité. */
+
+.quantite-chambre-reservation button:hover {
+
+    border-color: var(--couleur-principale, #216b4e);
+
+    background: var(--couleur-principale, #216b4e);
+
+    color: #ffffff;
+
+}
+
+
+/* Petit effet tactile. */
+
+.quantite-chambre-reservation button:active {
+
+    transform: scale(0.94);
+
+}
+
+
+/* Quantité actuellement sélectionnée. */
+
+.quantite-chambre-reservation span {
+
+    min-width: 24px;
+
+    color: #222222;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    text-align: center;
+
+}
+
+
+/* ==========================================================================
+   25. BOUTON DE SUPPRESSION D'UNE CHAMBRE
+   ========================================================================== */
+
+/*
+   Le bouton est placé à droite du groupe de quantité.
+
+   Son apparence est volontairement plus discrète :
+   il ne doit pas attirer davantage l'attention que
+   les commandes principales.
+*/
+
+.chambre-formulaire-reservation button[data-action="supprimer"] {
+
+    margin-left: auto;
+
+    padding: 9px 14px;
+
+    border: 1px solid #eadada;
+
+    border-radius: 3px;
+
+    background: #ffffff;
+
+    color: #a04444;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+
+}
+
+
+/* Survol du bouton de suppression. */
+
+.chambre-formulaire-reservation button[data-action="supprimer"]:hover {
+
+    border-color: #a04444;
+
+    background: #a04444;
+
+    color: #ffffff;
+
+}
+
+
+/* Accessibilité au clavier. */
+
+.chambre-formulaire-reservation button:focus-visible {
+
+    outline: 2px solid var(--couleur-secondaire, #D6B779);
+
+    outline-offset: 3px;
+
+}
+
+
+/* ==========================================================================
+   26. ADAPTATION MOBILE DES COMMANDES
+   ========================================================================== */
+
+@media (max-width: 600px) {
+
+    .chambre-formulaire-reservation {
+
+        gap: 12px;
+
+        padding: 15px;
+
+    }
+
+    .quantite-chambre-reservation {
+
+        gap: 10px;
+
+    }
+
+    .quantite-chambre-reservation button {
+
+        width: 38px;
+
+        height: 38px;
+
+    }
+
+    .chambre-formulaire-reservation button[data-action="supprimer"] {
+
+        padding: 9px 11px;
+
+    }
+
+}
+
+
+/* ==========================================================================
+   FIN DES AJUSTEMENTS DU FORMULAIRE
+   ========================================================================== */
+
+
+
+/* ==========================================================================
+   FIN DU FICHIER PANIER-RESERVATION.CSS
+   ========================================================================== */
