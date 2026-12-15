@@ -1,0 +1,795 @@
+
+/* ==========================================================================
+   DETAILS-CHAMBRE.CSS
+   DESIGN ADAPTATIF DE LA FENÊTRE DES DÉTAILS
+   ========================================================================== */
+
+
+
+/* ==========================================================================
+   01. FENÊTRE PRINCIPALE
+   ========================================================================== */
+
+.fenetre-details-chambre {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 24px;
+
+    background: rgba(12, 15, 13, 0.78);
+
+    overflow-y: auto;
+
+    backdrop-filter: blur(3px);
+}
+
+
+/* ==========================================================================
+   02. CONTENU DE LA FENÊTRE
+   ========================================================================== */
+
+.contenu-fenetre-details {
+    position: relative;
+
+    width: 100%;
+    max-width: 960px;
+    max-height: 92vh;
+
+    padding: 40px;
+
+    background: var(--couleur-fond, #F5F5F0);
+    color: var(--couleur-texte, #222222);
+
+    overflow-y: auto;
+
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.25);
+
+    animation: apparition-details 0.35s ease;
+}
+
+
+/* Animation d'ouverture */
+
+@keyframes apparition-details {
+
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ==========================================================================
+   03. BOUTON DE FERMETURE
+   ========================================================================== */
+
+.fermer-details-chambre {
+    position: sticky;
+
+    top: 0;
+    margin-left: auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+
+    border: 1px solid var(--couleur-secondaire, #D6B779);
+    border-radius: 0;
+
+    background: var(--couleur-principale, #216B4E);
+    color: #ffffff;
+
+    font-size: 25px;
+    font-weight: 300;
+
+    cursor: pointer;
+
+    z-index: 2;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+.fermer-details-chambre:hover {
+    background: var(--couleur-secondaire, #D6B779);
+    color: #222222;
+}
+
+
+.fermer-details-chambre:focus-visible {
+    outline: 2px solid var(--couleur-secondaire, #D6B779);
+    outline-offset: 3px;
+}
+
+
+
+/* ==========================================================================
+   04. EN-TÊTE DES DÉTAILS
+   ========================================================================== */
+
+.entete-details-chambre {
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+
+/* Catégorie de la chambre */
+
+.categorie-details-chambre {
+    display: inline-block;
+
+    margin-bottom: 10px;
+
+    color: var(--couleur-principale, #216B4E);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+}
+
+
+/* Nom de la chambre */
+
+.entete-details-chambre h2 {
+    margin: 8px 0 0;
+
+    color: var(--couleur-texte, #222222);
+
+    font-size: clamp(27px, 4vw, 40px);
+    font-weight: 500;
+
+    line-height: 1.2;
+    letter-spacing: 0.3px;
+}
+
+
+/* Finition typographique du standing luxe */
+
+.details-style-luxe .entete-details-chambre h2 {
+    font-family: Georgia, serif;
+
+    font-weight: 400;
+    letter-spacing: 1.2px;
+}
+
+
+/* ==========================================================================
+   05. GALERIE PHOTOGRAPHIQUE
+   ========================================================================== */
+
+.galerie-details-chambre {
+    margin-bottom: 38px;
+}
+
+
+/* Image principale */
+
+.image-principale-details {
+    position: relative;
+
+    width: 100%;
+    height: 420px;
+
+    overflow: hidden;
+
+    background: #e8e5dc;
+}
+
+
+/* Photographie affichée */
+
+.image-details-chambre {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+
+/* Zoom très léger au survol */
+
+.image-principale-details:hover .image-details-chambre {
+    transform: scale(1.025);
+}
+
+
+/* Message affiché lorsqu'une image est absente */
+
+.message-image-details {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: 100%;
+
+    color: #777777;
+
+    font-size: 14px;
+}
+
+
+/* Liste des miniatures */
+
+.miniatures-details-chambre {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 16px;
+
+    padding-bottom: 5px;
+
+    overflow-x: auto;
+}
+
+
+/* Chaque miniature */
+
+.miniature-details-chambre {
+    flex: 0 0 90px;
+
+    width: 90px;
+    height: 68px;
+
+    object-fit: cover;
+
+    cursor: pointer;
+
+    opacity: 0.55;
+
+    border: 2px solid transparent;
+
+    transition:
+        opacity 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+/* Miniature survolée ou sélectionnée */
+
+.miniature-details-chambre:hover,
+.miniature-details-active {
+    opacity: 1;
+
+    border-color: var(--couleur-secondaire, #D6B779);
+}
+
+
+/* Finition du standing luxe */
+
+.details-style-luxe .image-principale-details {
+    border-radius: 0;
+}
+
+.details-style-luxe .miniature-details-chambre {
+    border-radius: 0;
+}
+
+
+/* Adaptation aux téléphones */
+
+@media (max-width: 600px) {
+
+    .image-principale-details {
+        height: 280px;
+    }
+
+    .miniature-details-chambre {
+        flex-basis: 76px;
+
+        width: 76px;
+        height: 58px;
+    }
+
+}
+
+
+/* ==========================================================================
+   06. INFORMATIONS DE LA CHAMBRE
+   ========================================================================== */
+
+.informations-details-chambre {
+    display: grid;
+    gap: 30px;
+}
+
+
+/* Titres des différentes rubriques */
+
+.informations-details-chambre h3 {
+    margin: 0 0 13px;
+
+    color: var(--couleur-principale, #216B4E);
+
+    font-size: 17px;
+    font-weight: 600;
+
+    letter-spacing: 0.3px;
+}
+
+
+/* Description de la chambre */
+
+.description-details-chambre {
+    color: var(--couleur-texte, #222222);
+
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+
+/* Informations sur la capacité d'accueil */
+
+.capacite-details-chambre p {
+    margin: 0;
+
+    color: #666666;
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* Finition typographique du standing luxe */
+
+.details-style-luxe .informations-details-chambre h3 {
+    font-family: Georgia, serif;
+
+    font-size: 19px;
+    font-weight: 400;
+
+    letter-spacing: 0.6px;
+}
+
+
+/* Espacement plus généreux pour le standing luxe */
+
+.details-style-luxe .informations-details-chambre {
+    gap: 36px;
+}
+
+
+/* ==========================================================================
+   07. LISTE DES ÉQUIPEMENTS
+   ========================================================================== */
+
+.equipements-details-chambre ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 16px 28px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+
+/* Chaque équipement */
+
+.equipements-details-chambre li {
+    position: relative;
+
+    padding: 0 0 12px 22px;
+
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+
+    color: var(--couleur-texte, #222222);
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* Petit repère doré devant chaque équipement */
+
+.equipements-details-chambre li::before {
+    content: "";
+
+    position: absolute;
+
+    top: 8px;
+    left: 0;
+
+    width: 7px;
+    height: 7px;
+
+    background: var(--couleur-secondaire, #D6B779);
+}
+
+
+/* Finition du standing luxe */
+
+.details-style-luxe .equipements-details-chambre li {
+    padding-bottom: 14px;
+
+    letter-spacing: 0.2px;
+}
+
+
+/* Adaptation aux petits écrans */
+
+@media (max-width: 600px) {
+
+    .equipements-details-chambre ul {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+    }
+
+}
+
+
+
+/* ==========================================================================
+   08. PRIX
+   ========================================================================== */
+
+.prix-details-chambre {
+    position: relative;
+
+    padding: 28px 30px;
+
+    background: var(--couleur-principale, #216B4E);
+    color: #ffffff;
+
+    border-left: 3px solid var(--couleur-secondaire, #D6B779);
+}
+
+.prix-details-chambre h3 {
+    margin: 0 0 12px;
+
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.prix-details-chambre p {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 28px;
+    font-weight: 600;
+
+    letter-spacing: 0.5px;
+}
+
+.details-style-luxe .prix-details-chambre {
+    border-radius: 0;
+
+    padding: 32px;
+}
+
+.details-style-luxe .prix-details-chambre p {
+    font-family: Georgia, serif;
+
+    font-size: 32px;
+    font-weight: 400;
+}
+
+
+/* ==========================================================================
+   09. CONTRÔLE DE QUANTITÉ
+   ========================================================================== */
+
+.controle-quantite-details {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+}
+
+.controle-quantite-details button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+
+    border: 1px solid var(--couleur-principale, #216B4E);
+
+    background: transparent;
+    color: var(--couleur-principale, #216B4E);
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.controle-quantite-details button:hover {
+    background: var(--couleur-principale, #216B4E);
+    color: #ffffff;
+}
+
+.controle-quantite-details button:focus-visible {
+    outline: 2px solid var(--couleur-secondaire, #D6B779);
+    outline-offset: 3px;
+}
+
+.champ-quantite-chambre {
+    width: 65px;
+    height: 42px;
+
+    padding: 0 5px;
+
+    text-align: center;
+
+    border: 1px solid #cccccc;
+
+    background: #ffffff;
+    color: #222222;
+
+    font-size: 16px;
+}
+
+.details-style-luxe .controle-quantite-details button {
+    border-radius: 0;
+}
+
+
+/* ==========================================================================
+   10. BOUTON D'AJOUT À LA RÉSERVATION
+   ========================================================================== */
+
+.bouton-ajouter-reservation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 58px;
+
+    padding: 16px 24px;
+
+    border: 1px solid var(--couleur-principale, #216B4E);
+
+    background: var(--couleur-principale, #216B4E);
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    letter-spacing: 0.7px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.bouton-ajouter-reservation:hover {
+    border-color: var(--couleur-secondaire, #D6B779);
+
+    background: var(--couleur-secondaire, #D6B779);
+    color: #222222;
+}
+
+.bouton-ajouter-reservation:focus-visible {
+    outline: 2px solid var(--couleur-secondaire, #D6B779);
+    outline-offset: 4px;
+}
+
+
+/* ==========================================================================
+   11. STYLE NATUREL
+   ========================================================================== */
+
+.details-style-naturel .contenu-fenetre-details {
+    border-radius: 18px;
+}
+
+.details-style-naturel .image-principale-details {
+    border-radius: 12px;
+}
+
+.details-style-naturel .miniature-details-chambre {
+    border-radius: 8px;
+}
+
+.details-style-naturel .prix-details-chambre {
+    border-radius: 12px;
+}
+
+.details-style-naturel .bouton-ajouter-reservation {
+    border-radius: 10px;
+}
+
+
+/* ==========================================================================
+   12. STYLE MODERNE
+   ========================================================================== */
+
+.details-style-moderne .contenu-fenetre-details {
+    border-radius: 5px;
+}
+
+.details-style-moderne .image-principale-details {
+    border-radius: 3px;
+}
+
+.details-style-moderne .miniature-details-chambre {
+    border-radius: 2px;
+}
+
+.details-style-moderne .bouton-ajouter-reservation {
+    border-radius: 3px;
+}
+
+
+/* ==========================================================================
+   13. STYLE LUXE
+   ========================================================================== */
+
+.details-style-luxe .contenu-fenetre-details {
+    border-radius: 0;
+}
+
+.details-style-luxe .entete-details-chambre h2 {
+    font-family: Georgia, serif;
+
+    font-weight: 400;
+    letter-spacing: 1.2px;
+}
+
+.details-style-luxe .image-principale-details {
+    border-radius: 0;
+}
+
+.details-style-luxe .miniature-details-chambre {
+    border-radius: 0;
+}
+
+.details-style-luxe .prix-details-chambre {
+    border-radius: 0;
+}
+
+.details-style-luxe .bouton-ajouter-reservation {
+    border-radius: 0;
+
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.details-style-luxe .fermer-details-chambre {
+    border-radius: 0;
+}
+
+
+/* ==========================================================================
+   14. ADAPTATION SELON LE STANDING
+   ========================================================================== */
+
+.details-standing-premium .entete-details-chambre {
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid var(--couleur-secondaire, #D6B779);
+}
+
+.details-standing-luxe .entete-details-chambre {
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid var(--couleur-secondaire, #D6B779);
+}
+
+
+/* ==========================================================================
+   15. ADAPTATION AUX TÉLÉPHONES
+   ========================================================================== */
+
+@media (max-width: 600px) {
+
+    .fenetre-details-chambre {
+        padding: 0;
+
+        align-items: flex-start;
+    }
+
+    .contenu-fenetre-details {
+        width: 100%;
+        max-width: none;
+
+        max-height: 100vh;
+        min-height: 100vh;
+
+        padding: 22px 16px;
+    }
+
+    .details-style-luxe .contenu-fenetre-details {
+        padding: 25px 16px;
+    }
+
+    .entete-details-chambre {
+        margin-bottom: 25px;
+    }
+
+    .image-principale-details {
+        height: 280px;
+    }
+
+    .informations-details-chambre {
+        gap: 25px;
+    }
+
+    .details-style-luxe .informations-details-chambre {
+        gap: 30px;
+    }
+
+    .equipements-details-chambre ul {
+        grid-template-columns: 1fr;
+    }
+
+    .prix-details-chambre {
+        padding: 23px 20px;
+    }
+
+    .prix-details-chambre p {
+        font-size: 24px;
+    }
+
+    .details-style-luxe .prix-details-chambre p {
+        font-size: 27px;
+    }
+
+    .fermer-details-chambre {
+        width: 38px;
+        height: 38px;
+    }
+
+    .bouton-ajouter-reservation {
+        min-height: 54px;
+
+        padding: 14px 16px;
+    }
+
+}
+
+
+/* ==========================================================================
+   FIN DU MODULE
+   ========================================================================== */
+
