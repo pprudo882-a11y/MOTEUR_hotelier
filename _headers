@@ -1,0 +1,38 @@
+# =====================================================================
+#  _HEADERS — LES « CONSIGNES DE SÉCURITÉ » ENVOYÉES PAR LE SERVEUR
+# =====================================================================
+#
+#  Ce fichier est lu par l'hébergeur (Cloudflare Workers/Pages, Netlify).
+#  À chaque fois qu'un visiteur demande une page, le serveur ajoute ces
+#  « en-têtes » à sa réponse, et le navigateur les applique.
+#  (Sur un autre hébergeur, ce fichier est simplement ignoré : le site
+#  fonctionne quand même grâce à la balise CSP déjà présente dans
+#  index.html, mais certaines protections ci-dessous manqueront.)
+#
+#  Les lignes qui commencent par # sont des commentaires.
+#  « /* » veut dire : « pour toutes les pages et tous les fichiers ».
+# =====================================================================
+
+/*
+
+  # La liste des invités (voir le détail dans index.html).
+  # « frame-ancestors 'none' » interdit à un AUTRE site d'afficher le
+  # nôtre dans un cadre invisible pour tromper les clics (clickjacking).
+  # Cette consigne ne fonctionne QUE dans un en-tête (pas dans une balise <meta>).
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+  # Même idée pour les anciens navigateurs : interdit l'affichage dans un cadre.
+  X-Frame-Options: DENY
+
+  # Interdit au navigateur de « deviner » le type d'un fichier
+  # (empêche de faire passer un fichier piégé pour un script).
+  X-Content-Type-Options: nosniff
+
+  # Limite les informations envoyées aux autres sites quand on clique sur un lien.
+  Referrer-Policy: strict-origin-when-cross-origin
+
+  # Coupe l'accès aux capteurs du téléphone dont le site n'a pas besoin.
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), accelerometer=(), gyroscope=()
+
+  # Oblige le navigateur à n'utiliser que https pendant 1 an (anti-espionnage du réseau Wi-Fi).
+  Strict-Transport-Security: max-age=31536000
