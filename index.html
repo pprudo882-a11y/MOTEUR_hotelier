@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <!-- ======================================
+         PARAMÈTRES GÉNÉRAUX DU DOCUMENT
+    ====================================== -->
+
+    <!-- Permet d'afficher correctement les caractères spéciaux. -->
+    <meta charset="UTF-8">
+
+    <!-- Adapte la largeur de la page à l'écran utilisé.
+         Important pour l'affichage sur téléphone. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ======================================
+         SÉCURITÉ : POLITIQUE DE SÉCURITÉ DU CONTENU (CSP)
+    ======================================
+
+         C'est la « liste des invités » du navigateur : il refuse de
+         charger ou d'exécuter tout ce qui n'y figure pas. Même si un
+         pirate arrivait à glisser du code dans la page, le navigateur
+         refuserait de l'exécuter.
+
+         default-src 'self'   → par défaut, seulement NOTRE site.
+         script-src 'self'    → scripts : seulement nos fichiers .js
+                                (aucun script écrit dans la page).
+         style-src 'self'     → styles : seulement nos fichiers .css.
+         img-src              → images : les nôtres, data: et https:.
+         frame-src            → cadres (iframe) : seulement Google Maps.
+         object-src 'none'    → pas de plugins (Flash, etc.).
+         base-uri 'self'      → personne ne peut changer l'adresse de base.
+         form-action 'self'   → un formulaire ne peut s'envoyer que chez nous.
+
+         ⚠ Si un jour on ajoute un service externe (Google Fonts, un
+         outil de statistiques...), il faudra l'ajouter ici, sinon le
+         navigateur le bloquera. La console (F12) affiche alors
+         « Refused to load ... because it violates the Content Security Policy ».
+         Le même réglage existe dans le fichier _headers (voir ce fichier),
+         qui peut en plus protéger contre l'affichage du site dans le
+         cadre d'un autre site (« clickjacking »). -->
+    <meta
+        http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'"
+    >
+
+    <!-- SÉCURITÉ : quand un visiteur clique sur un lien externe, on
+         n'envoie que le nom de notre site (pas l'adresse complète de la page). -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+
+
+    <!-- ======================================
+         RÉFÉRENCEMENT NATUREL (SEO)
+    ====================================== -->
+
+    <!-- Titre principal de la page.
+         Il apparaît notamment dans l'onglet du navigateur
+         et peut apparaître dans les résultats de Google. -->
+    <title>Hôtel Ecoferme Maktub | Hôtel à Dassa-Zoumè, Bénin</title>
+
+    <!-- Description utilisée notamment par les moteurs
+         de recherche pour présenter le site. -->
+    <meta
+        name="description"
+        content="Découvrez l'Hôtel Ecoferme Maktub à Dassa-Zoumè, au Bénin. Profitez de chambres confortables, d'un cadre agréable et d'une réservation directe."
+    >
+
+    <!-- Indique aux moteurs de recherche qu'ils peuvent
+         indexer cette page et suivre ses liens. -->
+    <meta name="robots" content="index, follow">
+
+    <!-- Indique le nom de l'auteur ou de l'organisation responsable du site. -->
+    <meta name="author" content="Hôtel Ecoferme Maktub">
+
+    <!-- Définit la couleur utilisée par certains navigateurs
+         pour personnaliser leur interface mobile. -->
+    <meta name="theme-color" content="#216b4e">
+
+
+    <!-- ======================================
+         PARTAGE WHATSAPP ET FACEBOOK
+         (OPEN GRAPH)
+    ====================================== -->
+
+    <!-- Indique que le contenu partagé est un site web. -->
+    <meta property="og:type" content="website">
+
+    <!-- Indique la langue et la région du contenu. -->
+    <meta property="og:locale" content="fr_FR">
+
+    <!-- Titre affiché dans l'aperçu du lien partagé. -->
+    <meta
+        property="og:title"
+        content="Hôtel Ecoferme Maktub à Dassa-Zoumè"
+    >
+
+    <!-- Description affichée dans l'aperçu du lien partagé. -->
+    <meta
+        property="og:description"
+        content="Découvrez l'Hôtel Ecoferme Maktub à Dassa-Zoumè, au Bénin. Chambres confortables et réservation directe."
+    >
+
+    <!-- Image principale utilisée lors du partage du site. -->
+    <meta
+        property="og:image"
+        content="https://moteur-hotelier.pprudo882.workers.dev/images/hotels/facade.jpg"
+    >
+
+    <!-- Description textuelle de l'image pour l'accessibilité. -->
+    <meta
+        property="og:image:alt"
+        content="Hôtel Ecoferme Maktub à Dassa-Zoumè"
+    >
+
+
+    <!-- ======================================
+         PARTAGE TWITTER / X
+    ====================================== -->
+
+    <!-- Demande un aperçu avec une grande image. -->
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Titre de l'aperçu Twitter / X. -->
+    <meta
+        name="twitter:title"
+        content="Hôtel Ecoferme Maktub à Dassa-Zoumè"
+    >
+
+    <!-- Description de l'aperçu Twitter / X. -->
+    <meta
+        name="twitter:description"
+        content="Découvrez l'Hôtel Ecoferme Maktub à Dassa-Zoumè, au Bénin."
+    >
+
+    <!-- Image de l'aperçu Twitter / X. -->
+    <meta
+        name="twitter:image"
+        content="https://moteur-hotelier.pprudo882.workers.dev/images/hotels/facade.jpg"
+    >
+
+
+    <!-- ======================================
+         FEUILLES DE STYLE CSS
+    ====================================== -->
+
+    <!-- Feuille de style principale :
+         elle contient les règles générales de présentation du site. -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Feuille de style consacrée au header et à sa navigation. -->
+    <link rel="stylesheet" href="css/composants/header.css">
+    <!--- le css des détails chambres en fenêtre--->
+    <link rel="stylesheet" href="css/composants/details-chambre.css">
+    <link rel="stylesheet" href="css/composants/panier-reservation.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     1. ÉCRAN D'ACCUEIL / CHARGEMENT
+=====================================================
+
+     Cet écran apparaît pendant que le moteur construit le site.
+
+     Son apparence et son comportement sont gérés par le CSS.
+
+     Le JavaScript :
+     - Inscrit le nom de l'hôtel dans #nom-hotel-chargement.
+     - Ajoute la classe "site-pret" à la balise <html>
+       lorsque le site est prêt.
+
+     Le CSS utilise cette classe pour faire disparaître
+     l'écran de chargement.
+
+     Le nom est placé dans un paragraphe <p> et non dans un <h1>,
+     afin de conserver un seul titre principal <h1> sur la page.
+===================================================== -->
+
+<div id="accueil-chargement">
+
+    <!-- Mots décoratifs affichés en arrière-plan.
+         aria-hidden="true" indique aux lecteurs d'écran
+         d'ignorer ces éléments purement décoratifs. -->
+    <div class="bienvenue-arriere-plan" aria-hidden="true">
+
+        <span>BIENVENUE</span>
+        <span>BIENVENUE</span>
+        <span>BIENVENUE</span>
+        <span>BIENVENUE</span>
+        <span>BIENVENUE</span>
+
+    </div>
+
+
+    <!-- Texte principal affiché au premier plan. -->
+    <div class="identite-chargement">
+        <p>BIENVENUE À</p>
+
+        <!-- Le JavaScript insère ici le nom de l'hôtel. -->
+        <p id="nom-hotel-chargement"></p>
+
+        <!-- Élément décoratif stylisé par le CSS. -->
+        <div class="ligne-doree"></div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     2. ZONE DE MESSAGE D'ERREUR
+=====================================================
+
+     Cette zone reste cachée tant que le site fonctionne.
+
+     Si le moteur rencontre un problème au démarrage,
+     le JavaScript peut afficher ce message.
+
+     L'attribut hidden masque initialement le bloc.
+===================================================== -->
+
+<div id="erreur-site" hidden>
+
+    <h2>Un problème est survenu</h2>
+
+    <p>
+        Nous rencontrons actuellement une difficulté technique
+        pour afficher ce site. Veuillez réessayer dans quelques instants.
+    </p>
+
+</div>
+
+
+
+<!-- =====================================================
+     3. EN-TÊTE DU SITE (HEADER)
+=====================================================
+
+     Cette partie contient l'identité de l'hôtel,
+     la navigation et les coordonnées.
+
+     Le module header.js utilise les identifiants
+     présents dans cette section pour remplir les informations.
+===================================================== -->
+
+<header id="accueil" class="entete-hotel">
+
+
+    <!-- --------------------------------------
+         IDENTITÉ DE L'HÔTEL
+    -------------------------------------- -->
+
+    <div class="identite-principale">
+
+        <!-- Le nom de l'hôtel est inséré par JavaScript.
+             Cet élément constitue le titre principal de la page. -->
+        <h1 id="identite-hotel"></h1>
+
+        <!-- Le slogan est également inséré par JavaScript. -->
+        <p id="slogan-hotel"></p>
+
+    </div>
+
+
+    <!-- --------------------------------------
+         BOUTON HAMBURGER
+    -------------------------------------- -->
+
+    <!-- Ce bouton ouvre le menu latéral sur téléphone.
+
+         aria-label donne un nom compréhensible aux lecteurs d'écran.
+         aria-expanded indique si le menu est ouvert ou fermé.
+         aria-controls précise quel élément est contrôlé. -->
+    <button
+        class="bouton-hamburger"
+        id="ouvrir-menu"
+        type="button"
+        aria-label="Ouvrir le menu"
+        aria-expanded="false"
+        aria-controls="menu-lateral"
+    >
+
+        <!-- Les trois barres sont transformées en icône hamburger par le CSS. -->
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+
+    <!-- --------------------------------------
+         MENU DE NAVIGATION POUR ORDINATEUR
+    -------------------------------------- -->
+
+    <!-- Les liens permettent de naviguer vers les différentes
+         sections de la page grâce à leurs identifiants. -->
+    <nav class="menu-navigation">
+
+        <a href="#accueil">Accueil</a>
+        <a href="#chambres">Chambres</a>
+        <a href="#services">Services</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#section-reservation">Réservation</a>
+
+    </nav>
+
+
+    <!-- --------------------------------------
+         COORDONNÉES DE L'HÔTEL
+    -------------------------------------- -->
+
+    <!-- Ces deux éléments sont remplis par le module JavaScript
+         qui gère l'identité et les coordonnées de l'hôtel. -->
+    <div class="coordonnees-hotel">
+
+        <p id="adresse-hotel"></p>
+        <p id="telephone-hotel"></p>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     4. VOILE SOMBRE DU MENU LATÉRAL
+=====================================================
+
+     Ce bloc apparaît derrière le menu latéral
+     lorsque celui-ci est ouvert.
+
+     Il permet d'assombrir le reste de la page.
+===================================================== -->
+
+<div class="voile-menu" id="voile-menu"></div>
+
+
+
+<!-- =====================================================
+     5. MENU LATÉRAL POUR TÉLÉPHONE
+=====================================================
+
+     Ce menu est principalement destiné à la navigation mobile.
+
+     Le module header.js contrôle son ouverture et sa fermeture.
+===================================================== -->
+
+<aside
+    class="menu-lateral"
+    id="menu-lateral"
+    aria-label="Menu principal"
+>
+
+    <!-- Bouton permettant de fermer le menu. -->
+    <button
+        class="fermer-menu"
+        id="fermer-menu"
+        type="button"
+        aria-label="Fermer le menu"
+    >
+        &times;
+    </button>
+
+
+    <!-- Liens de navigation du menu latéral. -->
+    <nav class="navigation-laterale">
+
+        <a href="#accueil">Accueil</a>
+        <a href="#chambres">Chambres</a>
+        <a href="#services">Services</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#section-reservation">Réservation</a>
+
+    </nav>
+
+</aside>
+<!-- =====================================================
+     6. FENÊTRE DU PANIER DE RÉSERVATION
+=====================================================
+
+     Cette zone accueillera la fenêtre du panier.
+
+     Le module panier-reservation.js construira
+     automatiquement son contenu.
+
+     Le visiteur pourra notamment :
+     - Consulter les chambres sélectionnées.
+     - Modifier les quantités.
+     - Supprimer une chambre.
+     - Voir le montant total par nuit.
+     - Passer à l'étape de réservation.
+
+     La fenêtre sera initialement créée et masquée
+     par JavaScript.
+===================================================== -->
+
+<div id="fenetre-panier"></div>
+
+
+
+<!-- =====================================================
+     6. ZONE PRINCIPALE DE COUVERTURE
+===================================================== -->
+
+<div class="zone-accueil">
+
+    <!-- --------------------------------------
+         HERO / COUVERTURE PRINCIPALE
+    -------------------------------------- -->
+
+    <!-- Le module couverture.js construit ici
+         la présentation principale de l'hôtel.
+
+         Selon la configuration, il peut afficher :
+         - Une image plein écran.
+         - Une présentation latérale.
+         - Un diaporama.
+         - Une composition éditoriale. -->
+    <section id="couverture-hotel">
+
+    </section>
+
+</div>
+
+
+
+<!-- =====================================================
+     7. SECTION DES CHAMBRES
+=====================================================
+
+     Cette section présente les différentes chambres
+     disponibles dans la configuration de l'hôtel.
+
+     Le module chambres.js construit les catégories
+     et les cartes des chambres.
+===================================================== -->
+
+<section id="chambres">
+
+    <!-- Titre de la section. -->
+    <h2>Nos chambres</h2>
+
+    <!-- Le module chambres.js insère ici les chambres. -->
+    <div id="liste-chambres"></div>
+
+</section>
+
+
+
+<!-- =====================================================
+     8. SECTION DES SERVICES
+=====================================================
+
+     Le module services.js affiche ici les cartes
+     des services disponibles dans l'hôtel.
+===================================================== -->
+
+<section id="services">
+
+    <h2>Nos services</h2>
+
+    <!-- Les cartes des services sont insérées ici. -->
+    <div id="liste-services"></div>
+
+</section>
+
+
+
+<!-- --------------------------------------
+     DÉTAILS DES SERVICES
+--------------------------------------
+
+     Le module details-services.js construit ici
+     les présentations détaillées des services.
+
+     Les cartes de services utilisent des liens
+     qui pointent vers les identifiants créés dans cette zone.
+-->
+
+<div id="details-services"></div>
+
+
+
+<!-- =====================================================
+     9. GALERIE PHOTOS
+=====================================================
+
+     Cette section présente les photographies de l'hôtel.
+
+     Le module galerie.js construit la galerie
+     et gère l'affichage agrandi des images.
+===================================================== -->
+
+<section id="galerie">
+
+    <h2>Galerie photos</h2>
+
+    <!-- Zone dans laquelle les photos seront insérées. -->
+    <div id="galerie-hotel"></div>
+
+</section>
+
+
+
+<!-- =====================================================
+     10. INFORMATIONS PRATIQUES
+=====================================================
+
+     Le module informations.js affiche les informations
+     utiles aux visiteurs avant leur arrivée.
+===================================================== -->
+
+<section id="section-informations">
+
+    <h2>Informations pratiques</h2>
+
+    <!-- Le module informations.js remplit cette zone. -->
+    <div id="informations-hotel"></div>
+
+</section>
+
+
+
+<!-- =====================================================
+     11. RÉSERVATION
+=====================================================
+
+     Le module reservation.js construit ici le bouton WhatsApp.
+
+     Selon le style de l'hôtel, il peut également ajouter
+     un formulaire de recherche de séjour.
+===================================================== -->
+
+<section id="section-reservation">
+
+    <h2>Réservez votre séjour</h2>
+
+    <p>
+        Contactez directement notre hôtel
+        pour effectuer votre réservation.
+    </p>
+
+    <!-- Zone destinée au bouton et aux éléments de réservation. -->
+    <div id="reservation-hotel"></div>
+
+</section>
+
+
+
+<!-- =====================================================
+     12. SYSTÈME DE SÉCURITÉ AU DÉMARRAGE
+=====================================================
+
+     Ce script constitue un filet de sécurité.
+
+     Si le moteur JavaScript ne démarre pas correctement,
+     l'écran de chargement pourrait rester visible indéfiniment.
+
+     Le délai de 12 secondes permet de vérifier
+     si le site a terminé son initialisation.
+===================================================== -->
+
+<script src="js/filet-securite.js"></script>
+
+
+
+<!-- =====================================================
+     13. SECTION DE LOCALISATION
+=====================================================
+
+     Le module localisation.js utilise cette zone
+     pour afficher l'adresse de l'hôtel,
+     la carte Google Maps et le bouton d'itinéraire.
+
+     Cette section est placée après le système de sécurité
+     et avant le pied de page.
+===================================================== -->
+
+<section id="localisation-hotel"></section>
+
+
+
+<!-- =====================================================
+     14. PIED DE PAGE
+=====================================================
+
+     Le module footer.js construit ici le pied de page.
+
+     Il peut notamment afficher les coordonnées,
+     les liens de navigation et les informations légales
+     configurées pour l'hôtel.
+===================================================== -->
+
+<footer id="pied-page-hotel"></footer>
+
+
+
+<!-- =====================================================
+     15. LANCEMENT DU MOTEUR HÔTELIER
+=====================================================
+
+     app.js est le point de départ du moteur.
+
+     Il importe et lance les différents modules
+     dans l'ordre prévu pour construire le site.
+
+     type="module" permet d'utiliser :
+     - import
+     - export
+     - les modules JavaScript
+
+     Le navigateur charge le fichier app.js
+     et exécute son code.
+===================================================== -->
+
+<script type="module" src="js/app.js"></script>
+
+
+</body>
+</html>
